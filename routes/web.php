@@ -4,8 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\CourseController;
-use App\Http\Controllers\EnrollmentController;
-use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AuthController;
 
 /*
@@ -52,32 +51,35 @@ Route::post('/teachers', [TeacherController::class, 'store'])->name('teacher.sto
 Route::put('/teachers/{teacher}', [TeacherController::class, 'update'])->name('teacher.update');
 Route::delete('/teachers/{teacher}', [TeacherController::class, 'destroy'])->name('teacher.destroy');
 
-// /*
-// |--------------------------------------------------------------------------
-// | COURSES
-// |--------------------------------------------------------------------------
-// */
-// Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
-// Route::post('/courses', [CourseController::class, 'store'])->name('courses.store');
-// Route::put('/courses/{course}', [CourseController::class, 'update'])->name('courses.update');
-// Route::delete('/courses/{course}', [CourseController::class, 'destroy'])->name('courses.destroy');
+/*
+|--------------------------------------------------------------------------
+| COURSES
+|--------------------------------------------------------------------------
+*/
+Route::get('/courses', [CourseController::class, 'index'])
+    ->name('courses.index');
 
-// /*
-// |--------------------------------------------------------------------------
-// | ENROLLMENT
-// |--------------------------------------------------------------------------
-// */
-// Route::get('/enrollment', [EnrollmentController::class, 'index'])->name('enrollment.index');
-// Route::post('/enrollment', [EnrollmentController::class, 'store'])->name('enrollment.store');
-// Route::put('/enrollment/{enrollment}', [EnrollmentController::class, 'update'])->name('enrollment.update');
-// Route::delete('/enrollment/{enrollment}', [EnrollmentController::class, 'destroy'])->name('enrollment.destroy');
+Route::post('/courses', [CourseController::class, 'store'])
+    ->name('courses.store');
 
-// /*
+Route::put('/courses/{course}', [CourseController::class, 'update'])
+    ->name('courses.update');
+
+Route::delete('/courses/{course}', [CourseController::class, 'destroy'])
+    ->name('courses.destroy');
+/*
 // |--------------------------------------------------------------------------
-// | PAYMENT
-// |--------------------------------------------------------------------------s
+// | ATTENDANCES
+// |--------------------------------------------------------------------------
 // */
-// Route::get('/payment', [PaymentController::class, 'index'])->name('payment.index');
-// Route::post('/payment', [PaymentController::class, 'store'])->name('payment.store');
-// Route::put('/payment/{payment}', [PaymentController::class, 'update'])->name('payment.update');
-// Route::delete('/payment/{payment}', [PaymentController::class, 'destroy'])->name('payment.destroy');
+Route::get('/attendances', [AttendanceController::class, 'index'])
+    ->name('attendances.index');
+
+Route::post('/attendances/store', [AttendanceController::class, 'store'])
+    ->name('attendances.store');
+
+Route::put('/attendances/{attendance}', [AttendanceController::class, 'update'])
+    ->name('attendances.update');
+
+Route::delete('/attendances/{attendance}', [AttendanceController::class, 'destroy'])
+    ->name('attendances.destroy');

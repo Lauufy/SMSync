@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STUVO | Dashboard</title>
+    <title>SMSync | Dashboard</title>
 
     <!-- GOOGLE FONTS -->
     <link
@@ -466,7 +466,7 @@
             border-radius: 14px;
             transition: 0.25s ease;
             font-weight: 500;
-            background: rgba(182, 6, 21, 0.74);
+            background: rgba(246, 70, 85, 0.66);
             margin-top: 15px;
             text-align: center;
         }
@@ -548,6 +548,13 @@
                     Teachers
                 </a>
 
+                <a href="{{ route('courses.index') }}">
+                    <i class="fas fa-book"></i>
+                    Courses</a>
+
+                <a href="{{ route('attendances.index') }}">
+                    <i class="fas fa-calendar-check"></i>
+                    Attendance</a>
             </div>
 
         </div>

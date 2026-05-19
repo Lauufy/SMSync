@@ -446,3 +446,45 @@ h3 {
 .toast span:hover {
     opacity: 1;
 }
+
+.modal-form textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 13px;
+    margin-bottom: 12px;
+
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    background: #0f172ae6;
+    color: #fff;
+
+    outline: none;
+    resize: none;
+
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+
+    transition: 0.2s ease;
+}
+
+.modal-form textarea:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+.modal-form textarea::placeholder {
+    color: #94a3b8;
+}
+
+.modal-form select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #0f172ae6;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    appearance: none;
+}

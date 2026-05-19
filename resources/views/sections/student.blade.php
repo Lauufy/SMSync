@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>STUVO | Student Management System</title>
+    <title>SMSync | Student Management System</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
@@ -59,19 +59,11 @@
                     <i class="fas fa-chalkboard-teacher"></i> Teachers
                 </a>
 
-                {{-- 
                 <a href="{{ route('courses.index') }}">
-                    <i class="fas fa-book"></i> Courses
-                </a>
+                    <i class="fas fa-book"></i> Courses</a>
 
-                <a href="{{ route('enrollment.index') }}">
-                    <i class="fas fa-user-plus"></i> Enrollment
-                </a>
-
-                <a href="{{ route('payment.index') }}">
-                    <i class="fas fa-wallet"></i> Payment
-                </a>
-                --}}
+                <a href="{{ route('attendances.index') }}">
+                    <i class="fas fa-calendar-check"></i> Attendance</a>
             </div>
         </div>
 
