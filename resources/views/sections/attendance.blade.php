@@ -15,6 +15,7 @@
 <body>
 
     <!-- NOTIFICATIONS -->
+    <!-- NOTIFICATIONS -->
 
     <div class="notif-popup">
 
