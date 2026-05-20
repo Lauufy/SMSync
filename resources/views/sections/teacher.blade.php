@@ -78,7 +78,7 @@
             <input type="email" name="email" placeholder="Email" required>
             <input type="text" name="department" placeholder="Department" required>
             <input type="text" name="phone_number" placeholder="Phone Number" required>
-            <input type="submit" value="Save">
+            <input type="submit" value="Save" id="submit">
             <button type="button" class="cancel" onclick="closeAll()">Cancel</button>
         </form>
 
@@ -90,7 +90,7 @@
             <input type="email" id="edit_email" name="email" placeholder="Email">
             <input type="text" id="edit_department" name="department" placeholder="Department">
             <input type="text" id="edit_phone_number" name="phone_number" placeholder="Phone Number">
-            <input type="submit" value="Update">
+            <input type="submit" value="Update" id="update">
             <button type="button" class="cancel" onclick="closeAll()">Cancel</button>
         </form>
 

@@ -104,7 +104,7 @@
                 <option value="Excused">Excused</option>
             </select>
 
-            <input type="submit" value="Save">
+            <input type="submit" value="Save" id="submit">
             <button type="button" class="cancel" onclick="closeAll()">Cancel</button>
 
         </form>
@@ -132,7 +132,7 @@
                 <option value="Excused">Excused</option>
             </select>
 
-            <input type="submit" value="Update">
+            <input type="submit" value="Update" id="update">
             <button type="button" class="cancel" onclick="closeAll()">Cancel</button>
 
         </form>
