@@ -15,17 +15,14 @@
 <body>
 
     <!-- NOTIFICATIONS -->
-    <!-- NOTIFICATIONS -->
-
     <div class="notif-popup">
 
         @if ($errors->any())
-
             @foreach ($errors->all() as $error)
                 <div class="toast error">
                     <div class="icon">⚠</div>
                     <div class="content">{{ $error }}</div>
-                    <span onclick="this.parentElement.remove();">&times;</span>
+                    <span onclick="this.parentElement.remove()">&times;</span>
                 </div>
             @endforeach
         @endif
@@ -34,51 +31,35 @@
             <div class="toast success">
                 <div class="icon">✓</div>
                 <div class="content">{{ session('success') }}</div>
-                <span onclick="this.parentElement.remove();">&times;</span>
+                <span onclick="this.parentElement.remove()">&times;</span>
             </div>
         @endif
+
     </div>
 
     <!-- SIDEBAR -->
-
     <div class="sidebar">
 
         <div>
             <div class="logo">SMSYNC</div>
 
             <div class="menu">
-                <a href="{{ route('dashboard.index') }}">
-                    <i class="fas fa-home"></i>
-                    Dashboard
-                </a>
-
-                <a href="{{ route('students.index') }}">
-                    <i class="fas fa-user"></i>
-                    Students
-                </a>
-
-                <a href="{{ route('teacher.index') }}">
-                    <i class="fas fa-chalkboard-teacher"></i>
-                    Teachers
-                </a>
-
-                <a href="{{ route('courses.index') }}">
-                    <i class="fas fa-book"></i>
-                    Courses
-                </a>
-
-                <a class="active" href="{{ route('attendances.index') }}">
-                    <i class="fas fa-calendar-check"></i>
-                    Attendance
-                </a>
+                <a href="{{ route('dashboard.index') }}"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="{{ route('students.index') }}"><i class="fas fa-user"></i> Students</a>
+                <a href="{{ route('teachers.index') }}"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+                <a href="{{ route('courses.index') }}"><i class="fas fa-book"></i> Courses</a>
+                <a class="active" href="{{ route('attendances.index') }}"><i class="fas fa-calendar-check"></i>
+                    Attendance</a>
+                <a href="{{ route('enrollments.index') }}"><i class="fas fa-user-plus"></i> Enrollments</a>
             </div>
+
         </div>
 
         <div class="help-box">
             <h4>Need Help?</h4>
-
             <p>Manage attendance records here.</p>
         </div>
+
     </div>
 
     <!-- MAIN -->
@@ -97,12 +78,10 @@
         <!-- HEADER -->
         <div class="header-actions">
             <h2>Attendance Records</h2>
-
             <button class="Addbtn" onclick="showForm()">+ Add Student</button>
         </div>
 
         <!-- ADD FORM -->
-
         <form class="modal-form" method="POST" action="{{ route('attendances.store') }}" id="attendanceForm">
             @csrf
 
@@ -123,45 +102,44 @@
                 <option value="Late">Late</option>
                 <option value="Absent">Absent</option>
                 <option value="Excused">Excused</option>
-
             </select>
 
-            <input type="submit" id="submit" value="Save">
+            <input type="submit" value="Save">
             <button type="button" class="cancel" onclick="closeAll()">Cancel</button>
+
         </form>
 
         <!-- UPDATE FORM -->
-
         <form class="modal-form" method="POST" id="updateAttendance">
             @csrf
             @method('PUT')
 
             <h3>Update Attendance</h3>
 
-            <input type="text" id="edit_student_name" name="student_name" placeholder="Student Name" required>
-            <input type="text" id="edit_student_id" name="student_id" placeholder="Student ID" required>
-            <input type="text" id="edit_course" name="course" placeholder="Course" required>
-            <input type="text" id="edit_subject" name="subject" placeholder="Subject" required>
-            <input type="text" id="edit_teacher" name="teacher" placeholder="Teacher" required>
-            <input type="date" id="edit_date" name="date" required>
-            <input type="time" id="edit_time_in" name="time_in" required>
+            <input type="text" id="edit_student_name" name="student_name">
+            <input type="text" id="edit_student_id" name="student_id">
+            <input type="text" id="edit_course" name="course">
+            <input type="text" id="edit_subject" name="subject">
+            <input type="text" id="edit_teacher" name="teacher">
+            <input type="date" id="edit_date" name="date">
+            <input type="time" id="edit_time_in" name="time_in">
             <input type="time" id="edit_time_out" name="time_out">
 
-            <select id="edit_status" name="status" required>
+            <select id="edit_status" name="status">
                 <option value="Present">Present</option>
                 <option value="Late">Late</option>
                 <option value="Absent">Absent</option>
                 <option value="Excused">Excused</option>
             </select>
 
-            <input type="submit" id="update" value="Update">
+            <input type="submit" value="Update">
             <button type="button" class="cancel" onclick="closeAll()">Cancel</button>
 
         </form>
 
         <!-- TABLE -->
-
         <table>
+
             <tr>
                 <th>ID</th>
                 <th>Student</th>
@@ -180,26 +158,14 @@
                     <td>{{ $attendance->subject }}</td>
                     <td>{{ $attendance->date }}</td>
                     <td>{{ $attendance->status }}</td>
+
                     <td>
                         <div class="actions">
 
-                            <!-- EDIT -->
-
                             <button class="btn"
-                                onclick="editAttendance(
-                                    '{{ $attendance->id }}',
-                                    '{{ $attendance->student_name }}',
-                                    '{{ $attendance->student_id }}',
-                                    '{{ $attendance->course }}',
-                                    '{{ $attendance->subject }}',
-                                    '{{ $attendance->teacher }}',
-                                    '{{ $attendance->date }}',
-                                    '{{ $attendance->time_in }}',
-                                    '{{ $attendance->time_out }}',
-                                    '{{ $attendance->status }}'
-                                )">Edit</button>
-
-                            <!-- DELETE -->
+                                onclick="editAttendance('{{ $attendance->id }}','{{ $attendance->student_name }}','{{ $attendance->student_id }}','{{ $attendance->course }}','{{ $attendance->subject }}','{{ $attendance->teacher }}','{{ $attendance->date }}','{{ $attendance->time_in }}','{{ $attendance->time_out }}','{{ $attendance->status }}')">
+                                Edit
+                            </button>
 
                             <form method="POST" action="{{ route('attendances.destroy', $attendance->id) }}"
                                 onsubmit="return confirm('Delete this attendance?')">
@@ -207,36 +173,26 @@
                                 @method('DELETE')
                                 <button class="deleteBtn">Delete</button>
                             </form>
+
                         </div>
                     </td>
                 </tr>
             @endforeach
+
         </table>
-    </div>
-
-    <div class="overlay" id="overlay" onclick="closeAll()">
 
     </div>
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
     <script>
         function showForm() {
             document.getElementById('attendanceForm').style.display = 'block';
             document.getElementById('overlay').style.display = 'block';
-
         }
 
-        function editAttendance(
-            id,
-            student_name,
-            student_id,
-            course,
-            subject,
-            teacher,
-            date,
-            time_in,
-            time_out,
-            status
-        ) {
+        function editAttendance(id, student_name, student_id, course, subject, teacher, date, time_in, time_out, status) {
 
             document.getElementById('edit_student_name').value = student_name;
             document.getElementById('edit_student_id').value = student_id;
@@ -249,21 +205,17 @@
             document.getElementById('edit_status').value = status;
 
             const form = document.getElementById('updateAttendance');
-            form.action = `/attendances/${id}`;
+            form.action = `{{ url('attendances') }}/${id}`;
             form.style.display = 'block';
             document.getElementById('overlay').style.display = 'block';
-
         }
 
         function closeAll() {
-
             document.getElementById('attendanceForm').style.display = 'none';
             document.getElementById('updateAttendance').style.display = 'none';
             document.getElementById('overlay').style.display = 'none';
-
         }
     </script>
 
 </body>
-
 </html>

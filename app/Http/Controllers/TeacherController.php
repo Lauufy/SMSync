@@ -10,10 +10,8 @@ class TeacherController extends Controller
     public function index()
     {
         $teachers = Teacher::all();
-
         return view('sections.teacher', compact('teachers'));
     }
-    
 
     public function create()
     {
@@ -37,7 +35,7 @@ class TeacherController extends Controller
         ]);
 
         return redirect()
-            ->route('teacher.index')
+            ->route('teachers.index')
             ->with('success', 'Teacher successfully added!');
     }
 
@@ -63,7 +61,7 @@ class TeacherController extends Controller
         ]);
 
         return redirect()
-            ->route('teacher.index')
+            ->route('teachers.index')
             ->with('success', 'Teacher successfully updated!');
     }
 
@@ -72,7 +70,7 @@ class TeacherController extends Controller
         $teacher->delete();
 
         return redirect()
-            ->route('teacher.index')
+            ->route('teachers.index')
             ->with('success', 'Teacher successfully deleted!');
     }
 }

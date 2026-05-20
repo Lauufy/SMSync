@@ -7,32 +7,17 @@ use Illuminate\Http\Request;
 
 class CourseController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $courses = Course::all();
-
         return view('sections.course', compact('courses'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $request->validate([
             'course_name' => 'required',
-            'course_code' => 'required|unique:courses',
+            'course_code' => 'required|unique:courses,course_code',
             'description' => 'nullable',
             'units' => 'required|integer',
             'teacher' => 'nullable',
@@ -46,28 +31,11 @@ class CourseController extends Controller
             'teacher' => $request->teacher,
         ]);
 
-        return redirect()->back()->with('success', 'Course Added Successfully');
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course added successfully');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Course $course)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Course $course)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Course $course)
     {
         $request->validate([
@@ -86,16 +54,17 @@ class CourseController extends Controller
             'teacher' => $request->teacher,
         ]);
 
-        return redirect()->back()->with('success', 'Course Updated Successfully');
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course updated successfully');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Course $course)
     {
         $course->delete();
 
-        return redirect()->back()->with('success', 'Course Deleted Successfully');
+        return redirect()
+            ->route('courses.index')
+            ->with('success', 'Course deleted successfully');
     }
 }

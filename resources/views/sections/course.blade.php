@@ -23,11 +23,8 @@
             @foreach ($errors->all() as $error)
                 <div class="toast error">
                     <div class="icon">⚠</div>
-                    <div class="content">
-                        {{ $error }}
-                    </div>
-
-                    <span onclick="this.parentElement.remove();">&times;</span>
+                    <div class="content">{{ $error }}</div>
+                    <span onclick="this.parentElement.remove()">&times;</span>
                 </div>
             @endforeach
         @endif
@@ -35,13 +32,11 @@
         @if (session('success'))
             <div class="toast success">
                 <div class="icon">✓</div>
-                <div class="content">
-                    {{ session('success') }}
-                </div>
-
-                <span onclick="this.parentElement.remove();">&times;</span>
+                <div class="content">{{ session('success') }}</div>
+                <span onclick="this.parentElement.remove()">&times;</span>
             </div>
         @endif
+
     </div>
 
     <!-- SIDEBAR -->
@@ -51,30 +46,12 @@
             <div class="logo">SMSYNC</div>
 
             <div class="menu">
-                <a href="{{ route('dashboard.index') }}">
-                    <i class="fas fa-home"></i>
-                    Dashboard
-                </a>
-
-                <a href="{{ route('students.index') }}">
-                    <i class="fas fa-user"></i>
-                    Students
-                </a>
-
-                <a href="{{ route('teacher.index') }}">
-                    <i class="fas fa-chalkboard-teacher"></i>
-                    Teachers
-                </a>
-
-                <a class="active" href="{{ route('courses.index') }}">
-                    <i class="fas fa-book"></i>
-                    Courses
-                </a>
-
-                <a href="{{ route('attendances.index') }}">
-                    <i class="fas fa-calendar-check"></i>
-                    Attendances
-                </a>
+                <a href="{{ route('dashboard.index') }}"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="{{ route('students.index') }}"><i class="fas fa-user"></i> Students</a>
+                <a href="{{ route('teachers.index') }}"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+                <a class="active" href="{{ route('courses.index') }}"><i class="fas fa-book"></i> Courses</a>
+                <a href="{{ route('attendances.index') }}"><i class="fas fa-calendar-check"></i> Attendances</a>
+                <a href="{{ route('enrollments.index') }}"><i class="fas fa-user-plus"></i> Enrollments</a>
             </div>
         </div>
 
@@ -82,6 +59,7 @@
             <h4>Need Help?</h4>
             <p>You can manage teachers, students, and courses here.</p>
         </div>
+
     </div>
 
     <!-- MAIN -->
@@ -99,9 +77,7 @@
 
         <!-- HEADER -->
         <div class="header-actions">
-
             <h2>Courses</h2>
-
             <button class="Addbtn" onclick="showForm()">+ Add Course</button>
         </div>
 
@@ -113,13 +89,11 @@
 
             <input type="text" name="course_name" placeholder="Course Name" required>
             <input type="text" name="course_code" placeholder="Course Code" required>
-
             <textarea class="description" name="description" placeholder="Description"></textarea>
-
             <input type="number" name="units" placeholder="Units" required>
             <input type="text" name="teacher" placeholder="Teacher">
-            <input type="submit" id="submit" value="Save">
 
+            <input type="submit" value="Save" id="submit">
             <button type="button" class="cancel" onclick="closeAll()">Cancel</button>
         </form>
 
@@ -130,20 +104,19 @@
 
             <h3>Update Course</h3>
 
-            <input type="text" id="edit_course_name" name="course_name" placeholder="Course Name">
-            <input type="text" id="edit_course_code" name="course_code" placeholder="Course Code">
+            <input type="text" id="edit_course_name" name="course_name">
+            <input type="text" id="edit_course_code" name="course_code">
+            <textarea id="edit_description" name="description"></textarea>
+            <input type="number" id="edit_units" name="units">
+            <input type="text" id="edit_teacher" name="teacher">
 
-            <textarea id="edit_description" name="description" placeholder="Description"></textarea>
-
-            <input type="number" id="edit_units" name="units" placeholder="Units">
-            <input type="text" id="edit_teacher" name="teacher" placeholder="Teacher">
-            <input type="submit" id="update" value="Update">
-
+            <input type="submit" value="Update" id="update">
             <button type="button" class="cancel" onclick="closeAll()">Cancel</button>
         </form>
 
         <!-- TABLE -->
         <table>
+
             <tr>
                 <th>ID</th>
                 <th>Course Name</th>
@@ -165,28 +138,26 @@
 
                     <td>
                         <div class="actions">
+
                             <button class="btn"
-                                onclick="editCourse(
-                                    '{{ $course->id }}',
-                                    '{{ $course->course_name }}',
-                                    '{{ $course->course_code }}',
-                                    '{{ $course->description }}',
-                                    '{{ $course->units }}',
-                                    '{{ $course->teacher }}'
-                                )">Edit</button>
+                                onclick="editCourse('{{ $course->id }}','{{ $course->course_name }}','{{ $course->course_code }}','{{ $course->description }}','{{ $course->units }}','{{ $course->teacher }}')">
+                                Edit
+                            </button>
 
                             <form method="POST" action="{{ route('courses.destroy', $course->id) }}"
                                 onsubmit="return confirm('Delete this course?')">
                                 @csrf
                                 @method('DELETE')
-
                                 <button class="deleteBtn">Delete</button>
                             </form>
+
                         </div>
                     </td>
                 </tr>
             @endforeach
+
         </table>
+
     </div>
 
     <!-- OVERLAY -->
@@ -199,14 +170,7 @@
             document.getElementById('overlay').style.display = 'block';
         }
 
-        function editCourse(
-            id,
-            course_name,
-            course_code,
-            description,
-            units,
-            teacher
-        ) {
+        function editCourse(id, course_name, course_code, description, units, teacher) {
             document.getElementById('edit_course_name').value = course_name;
             document.getElementById('edit_course_code').value = course_code;
             document.getElementById('edit_description').value = description;
@@ -214,7 +178,7 @@
             document.getElementById('edit_teacher').value = teacher;
 
             const form = document.getElementById('updateCourse');
-            form.action = `/courses/${id}`;
+            form.action = `{{ url('courses') }}/${id}`;
             form.style.display = 'block';
             document.getElementById('overlay').style.display = 'block';
         }
@@ -231,12 +195,11 @@
                 notifications.style.transition = "0.5s ease";
                 notifications.style.opacity = "0";
                 notifications.style.transform = "translateY(-20px)";
-                setTimeout(() => {
-                    notifications.remove();
-                }, 500);
+                setTimeout(() => notifications.remove(), 500);
             }
         }, 4000);
     </script>
+
 </body>
 
 </html>

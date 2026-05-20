@@ -12,25 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('attendances', function (Blueprint $table) {
-
             $table->id();
-
             $table->string('student_name');
-
             $table->string('student_id');
-
             $table->string('course');
-
             $table->string('subject');
-
             $table->string('teacher');
-
             $table->date('date');
-
             $table->time('time_in');
-
             $table->time('time_out')->nullable();
-
             $table->enum('status', [
                 'Present',
                 'Late',
@@ -39,7 +29,6 @@ return new class extends Migration
             ]);
 
             $table->text('remarks')->nullable();
-
             $table->timestamps();
 
         });

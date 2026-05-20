@@ -12,26 +12,15 @@ class Attendance extends Model
     protected $table = 'attendances';
 
     protected $fillable = [
-
         'student_name',
-
         'student_id',
-
         'course',
-
         'subject',
-
         'teacher',
-
         'date',
-
         'time_in',
-
         'time_out',
-
         'status',
-
         'remarks',
-
     ];
 }

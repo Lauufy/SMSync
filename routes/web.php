@@ -1,85 +1,55 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\AttendanceController;
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EnrollmentController;
 
-/*
-|--------------------------------------------------------------------------
-| AUTH
-|--------------------------------------------------------------------------
-*/
+//------------ LOGIN & REGISTRATION ---------------------------------
+
 Route::get('/', function () {
     return redirect('/login');
 });
 
-Route::get('/login', [AuthController::class, 'login'])->name('login');
-Route::post('/login', [AuthController::class, 'authenticate'])->name('login.auth');
+Route::controller(AuthController::class)->group(function () {
 
-Route::get('/signup', [AuthController::class, 'registration'])->name('signup');
-Route::post('/signup', [AuthController::class, 'register'])->name('signup.store');
+    Route::get('/login', 'login')->name('login');
+    Route::post('/login', 'authenticate')->name('login.auth');
 
-/*
-|--------------------------------------------------------------------------
-| DASHBOARD
-|--------------------------------------------------------------------------
-*/
-Route::get('/dashboard', [StudentController::class, 'dashboard'])
+    Route::get('/signup', 'registration')->name('signup');
+    Route::post('/signup', 'register')->name('signup.store');
+});
+
+//------------ DASHBOARD (FIXED) ------------------------------------
+
+Route::get('/dashboard', [DashboardController::class, 'index'])
     ->name('dashboard.index');
 
+// optional logout-safe redirect
+Route::get('/home', function () {
+    return redirect()->route('dashboard.index');
+});
 
-/*
-|--------------------------------------------------------------------------
-| STUDENTS
-|--------------------------------------------------------------------------
-*/
-Route::get('/students', [StudentController::class, 'index'])->name('students.index');
-Route::post('/students', [StudentController::class, 'store'])->name('student.store');
-Route::put('/students/{student}', [StudentController::class, 'update'])->name('student.update');
-Route::delete('/students/{student}', [StudentController::class, 'destroy'])->name('student.destroy');
+//------------ STUDENTS --------------------------------------------
 
-/*
-|--------------------------------------------------------------------------
-| TEACHERS
-|--------------------------------------------------------------------------
-*/
-Route::get('/teachers', [TeacherController::class, 'index'])->name('teacher.index');
-Route::post('/teachers', [TeacherController::class, 'store'])->name('teacher.store');
-Route::put('/teachers/{teacher}', [TeacherController::class, 'update'])->name('teacher.update');
-Route::delete('/teachers/{teacher}', [TeacherController::class, 'destroy'])->name('teacher.destroy');
+Route::resource('students', StudentController::class);
 
-/*
-|--------------------------------------------------------------------------
-| COURSES
-|--------------------------------------------------------------------------
-*/
-Route::get('/courses', [CourseController::class, 'index'])
-    ->name('courses.index');
+//------------ TEACHERS --------------------------------------------
 
-Route::post('/courses', [CourseController::class, 'store'])
-    ->name('courses.store');
+Route::resource('teachers', TeacherController::class);
 
-Route::put('/courses/{course}', [CourseController::class, 'update'])
-    ->name('courses.update');
+//------------ COURSES ---------------------------------------------
 
-Route::delete('/courses/{course}', [CourseController::class, 'destroy'])
-    ->name('courses.destroy');
-/*
-// |--------------------------------------------------------------------------
-// | ATTENDANCES
-// |--------------------------------------------------------------------------
-// */
-Route::get('/attendances', [AttendanceController::class, 'index'])
-    ->name('attendances.index');
+Route::resource('courses', CourseController::class);
 
-Route::post('/attendances/store', [AttendanceController::class, 'store'])
-    ->name('attendances.store');
+//------------ ATTENDANCES -----------------------------------------
 
-Route::put('/attendances/{attendance}', [AttendanceController::class, 'update'])
-    ->name('attendances.update');
+Route::resource('attendances', AttendanceController::class);
 
-Route::delete('/attendances/{attendance}', [AttendanceController::class, 'destroy'])
-    ->name('attendances.destroy');
+//------------ ENROLLMENTS -----------------------------------------
+
+Route::resource('enrollments', EnrollmentController::class);
